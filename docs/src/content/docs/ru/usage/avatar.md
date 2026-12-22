@@ -22,7 +22,7 @@ Avatar::make('user.avatar')
 ## Опции
 
 :::note
-Большинство опций такие же, как и для [Image](/orchid-image-components/orchid-image-components/usage/image#options).
+Большинство опций такие же, как и для [Image](../image/#опции).
 :::
 
 ### Alt

@@ -51,7 +51,7 @@ describe('elements', function () {
         $rendered = $this->renderComponent(Lightbox::make('post.thumb')
                         ->empty('No elements'), compact('post'));
 
-        expect($rendered)->toContain('No elements');
+        expect($rendered)->toContain('No elements')->not->toContain('<dialog');
     });
 
     it('renders placeholder when model has no url value', function () {
@@ -89,6 +89,17 @@ describe('empty', function () {
 })->group('lightbox.empty');
 
 describe('layout', function () {
+    it('uses auto-fit width for masonry while keeping lightbox navigation', function () {
+        $rendered = $this->renderComponent(Lightbox::make('gallery')
+                        ->elements(['/portrait.jpg', '/landscape.jpg'])
+                        ->columns(4)
+                        ->autoFit(360)
+                        ->asMasonry());
+
+        expect($rendered)->toContain('oi-gallery--masonry', 'style="columns: 360px; max-width: 100%;"')
+            ->toContain('lightbox#open', 'lightbox#next');
+    });
+
     it('shows 6 columns by default', function () {
         $attachment = Dashboard::model(Attachment::class)::factory()->create();
         $post = Post::create();
@@ -210,6 +221,23 @@ describe('fit', function () {
 })->group('lightbox.fit');
 
 describe('images', function () {
+    it('groups the links in one dialog and escapes the image URL', function () {
+        $rendered = $this->renderComponent(Lightbox::make('gallery')
+                        ->elements(['/photos/123?a=1&b=2', '/photos/456']));
+
+        expect(substr_count($rendered, '<dialog'))->toBe(1)
+            ->and(substr_count($rendered, 'data-lightbox-target="link"'))->toBe(2)
+            ->and($rendered)->toContain('href="/photos/123?a=1&amp;b=2"')
+            ->toContain('src="/photos/123?a=1&amp;b=2"')
+            ->toContain('lightbox#previous', 'lightbox#next');
+    });
+
+    it('omits navigation for a single image', function () {
+        $rendered = $this->renderComponent(Lightbox::make('gallery')->elements(['/photo.jpg']));
+
+        expect($rendered)->toContain('<dialog')->not->toContain('lightbox#previous', 'lightbox#next');
+    });
+
     it('has default zoomable effect', function () {
         $attachment = Dashboard::model(Attachment::class)::factory()->create();
         $post = Post::create();
@@ -228,7 +256,7 @@ describe('images', function () {
         $rendered = $this->renderComponent(Lightbox::make('post.attachment')
                     ->zoomable(false), compact('post'));
 
-        expect($rendered)->toContain('data-zoomable=""');
+        expect($rendered)->toContain('data-zoomable="false"');
     });
 
     it('has default draggable effect', function () {
@@ -249,6 +277,6 @@ describe('images', function () {
         $rendered = $this->renderComponent(Lightbox::make('post.attachment')
                     ->draggable(false), compact('post'));
 
-        expect($rendered)->toContain('data-draggable=""');
+        expect($rendered)->toContain('data-draggable="false"');
     });
 })->group('lightbox.images');

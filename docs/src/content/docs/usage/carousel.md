@@ -95,7 +95,7 @@ Carousel::make('post.gallery')
     ->withLightbox(),
 ```
 
-This will allow you to convert simple Carousel into a Carousel with Lightbox, where every image can be opened in gallery mode.
+Register [the Lightbox CSS and JavaScript files](/orchid-image-components/usage/lightbox) alongside `carousel.js`. While the viewer is open, the carousel stays on the slide you opened.
 
 ### Interval
 

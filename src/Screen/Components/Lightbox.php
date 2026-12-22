@@ -6,12 +6,13 @@ namespace Czernika\OrchidImages\Screen\Components;
 
 /**
  * @method self autoFit(string|int $fit)
+ * @method self asMasonry(bool $masonry = true)
  * @method self objectFit(string|\Czernika\OrchidImages\Enums\ObjectFit $fit)
  * @method self empty(string $empty)
  * @method self aspectRatio(string $ratio)
  * @method self elements($elements)
  * @method self zoomable(bool $zoom = true)
- * @method self dragable(bool $drag = true)
+ * @method self draggable(bool $drag = true)
  */
 class Lightbox extends Gallery
 {
@@ -22,14 +23,12 @@ class Lightbox extends Gallery
         'empty' => '',
         'placeholder' => '',
         'templateColumns' => 'repeat(6, 1fr)',
+        'masonry' => false,
         'width' => '100%',
         'aspectRatio' => 'auto',
         'fit' => 'object-fit-cover', // 'cover', 'contain', 'fill', 'scale', 'none'
 
-        // @see https://github.com/biati-digital/glightbox
-        'data-type' => 'image',
-        'data-effect' => 'fade',
-        'data-height' => '100%',
+        // @see resources/js/controllers/lightbox-controller.js
         'data-zoomable' => 'true',
         'data-draggable' => 'true',
     ];
@@ -42,7 +41,7 @@ class Lightbox extends Gallery
      */
     public function zoomable(bool $zoom = true): static
     {
-        return $this->set('data-zoomable', (string) $zoom);
+        return $this->set('data-zoomable', $zoom ? 'true' : 'false');
     }
 
     /**
@@ -53,6 +52,6 @@ class Lightbox extends Gallery
      */
     public function draggable(bool $drag = true): static
     {
-        return $this->set('data-draggable', (string) $drag);
+        return $this->set('data-draggable', $drag ? 'true' : 'false');
     }
 }

@@ -26,7 +26,9 @@ Both JavaScript and CSS files for lightbox needs to be registered within your ad
 ```
 :::
 
-The front of this component is based on [glightbox](https://github.com/biati-digital/glightbox).
+Lightbox uses a native `<dialog>` and Orchid's Stimulus controller. Each gallery opens only its own images. Without JavaScript, the links open the image files directly.
+
+When upgrading to 3.0, republish the assets with `php artisan vendor:publish --provider="Czernika\OrchidImages\OrchidImagesServiceProvider" --force`. The CSS and JavaScript paths stay the same.
 
 ## Usage
 
@@ -48,6 +50,16 @@ Most of them are the same as for [Gallery](/orchid-image-components/usage/galler
 
 See [columns for Gallery](/orchid-image-components/usage/gallery#columns).
 
+### Masonry
+
+Lightbox supports the [Masonry layout](/orchid-image-components/usage/gallery#masonry) for images with different aspect ratios.
+
+```php
+Lightbox::make('post.gallery')
+    ->asMasonry()
+    ->autoFit(360),
+```
+
 ### Aspect ratio
 
 See [aspect ratio for Gallery](/orchid-image-components/usage/gallery#aspect-ratio).
@@ -64,14 +76,19 @@ See [empty value for Gallery](/orchid-image-components/usage/gallery#empty-value
 
 See [element for Gallery](/orchid-image-components/usage/gallery#elements).
 
-### Glightbox options
+### Navigation and zoom
 
-There are 2 extra options, that are related to the glightbox dependency; `zoomable()` to enable or disable zoom for images, and `draggable` to allow drag or not. Both accept `boolean` as a value and default is `false`.
+Use the arrow buttons or the left and right arrow keys to browse images. Press Escape, select the close button or click the background to close the viewer.
+
+Both options are enabled by default.
+
+- `zoomable()` lets you zoom with a click, the zoom button, the mouse wheel, the + and − keys or a two-finger pinch.
+- `draggable()` lets you swipe between images or pan a zoomed image. Disabling it leaves the buttons and keyboard available.
 
 ```php
 Lightbox::make('post.gallery')
     ->zoomable()
-    ->draggable(false), // disable drag
+    ->draggable(false), // disable swiping and panning
 ```
 
 ### Layout max width

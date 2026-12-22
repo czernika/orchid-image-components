@@ -45,7 +45,7 @@ trait HasElements
 
         if (is_array($elements) && !empty($elements)) {
             // it can be just an array of attachments - check the first element
-            if (Helper::isAttachment($elements[0])) {
+            if (Helper::isAttachment($elements[array_key_first($elements)])) {
                 return $this->set('elements', $elements);
             }
 

@@ -224,7 +224,7 @@ describe('animation', function () {
         $rendered = $this->renderComponent(Carousel::make('post.attachment')
                     ->delay(10000), compact('post'));
 
-        expect($rendered)->toContain('data-bs-delay="10000"');
+        expect($rendered)->toContain('data-bs-interval="10000"');
     });
 
     it('set 5 seconds as default delay', function () {
@@ -234,7 +234,7 @@ describe('animation', function () {
 
         $rendered = $this->renderComponent(Carousel::make('post.attachment'), compact('post'));
 
-        expect($rendered)->toContain('data-bs-delay="5000"');
+        expect($rendered)->toContain('data-bs-interval="5000"');
     });
 })->group('carousel.animation');
 
@@ -289,7 +289,7 @@ describe('controls', function () {
         $rendered = $this->renderComponent(Carousel::make('post.attachment')
                         ->withLightbox(), compact('post'));
 
-        expect($rendered)->toContain('data-controller="lightbox"');
+        expect($rendered)->toContain('data-controller="lightbox"', '<dialog', 'data-lightbox-target="link"');
     });
 
     it('does not render lightbox by default', function () {
@@ -299,6 +299,6 @@ describe('controls', function () {
 
         $rendered = $this->renderComponent(Carousel::make('post.attachment'), compact('post'));
 
-        expect($rendered)->not->toContain('data-controller="lightbox"');
+        expect($rendered)->not->toContain('data-controller="lightbox"', '<dialog');
     });
 })->group('carousel.controls');

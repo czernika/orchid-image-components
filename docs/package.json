@@ -5,15 +5,18 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "check": "astro sync && tsc --noEmit --checkJs",
+    "build": "bun run check && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.18.0",
-    "astro": "^4.3.4",
-    "sharp": "^0.32.5",
-    "@astrojs/check": "^0.5.3",
-    "typescript": "^5.3.3"
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

@@ -12,6 +12,7 @@ use Orchid\Screen\Field;
 
 /**
  * @method self autoFit(string|int $fit)
+ * @method self asMasonry(bool $masonry = true)
  * @method self objectFit(string|\Czernika\OrchidImages\Enums\ObjectFit $fit)
  * @method self empty(string $empty)
  * @method self aspectRatio(string $ratio)
@@ -28,6 +29,7 @@ class Gallery extends Field
         'empty' => '',
         'placeholder' => '',
         'templateColumns' => 'repeat(6, 1fr)',
+        'masonry' => false,
         'width' => '100%',
         'aspectRatio' => 'auto',
         'fit' => 'object-fit-cover', // 'cover', 'contain', 'fill', 'scale', 'none'
@@ -42,9 +44,16 @@ class Gallery extends Field
         // Set grid columns layout
         $this->addBeforeRender(function () {
             $autoFit = $this->get('autoFit', false);
+            $columns = $this->get('columns', 6);
+
+            if ($this->get('masonry')) {
+                $this->set('templateColumns', $autoFit !== false ? $autoFit : $columns);
+                return;
+            }
+
             $this->set('templateColumns', false !== $autoFit ?
                 sprintf('repeat(%s, minmax(%s, 1fr))', count($this->get('elements')) > 1 ? 'auto-fit' : 'auto-fill', $autoFit) :
-                sprintf('repeat(%s, 1fr)', $this->get('columns', 6))
+                sprintf('repeat(%s, 1fr)', $columns)
             );
         });
     }
@@ -69,6 +78,14 @@ class Gallery extends Field
     public function columns(int $columns): static
     {
         return $this->set('columns', $columns);
+    }
+
+    /**
+     * Stack images vertically in columns without aligning rows.
+     */
+    public function asMasonry(bool $masonry = true): static
+    {
+        return $this->set('masonry', $masonry);
     }
 
     /**

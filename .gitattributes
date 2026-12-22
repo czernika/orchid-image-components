@@ -3,6 +3,10 @@
 /workbench export-ignore
 /laravel   export-ignore
 /tests     export-ignore
+/docker    export-ignore
+/docker-compose.test.yml export-ignore
+/Makefile  export-ignore
+/mise.toml export-ignore
 
 /dist/css/*.css linguist-generated
 /dist/js/*.js linguist-generated

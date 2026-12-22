@@ -1,26 +1,27 @@
-import { defineConfig, squooshImageService } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
     site: 'https://czernika.github.io',
     base: 'orchid-image-components',
-    image: {
-        service: squooshImageService(),
-    },
-	integrations: [
-		starlight({
+    integrations: [
+        starlight({
             defaultLocale: 'root',
             locales: {
                 root: { label: 'En', lang: 'en' },
                 ru: { label: 'Ru' },
             },
-			title: 'Orchid Images v2.x',
+            title: 'Orchid Images v3',
             description: 'Package that adds new image-based components to your Orchid app',
-			social: {
-				github: 'https://github.com/czernika/orchid-image-components',
-			},
-			sidebar: [
+            social: [
+                {
+                    icon: 'github',
+                    label: 'GitHub',
+                    href: 'https://github.com/czernika/orchid-image-components',
+                },
+            ],
+            sidebar: [
                 {
                     label: 'Introduction',
                     translations: {
@@ -28,21 +29,21 @@ export default defineConfig({
                     },
                     link: '/',
                 },
-				{
-					label: 'Getting Started',
+                {
+                    label: 'Getting Started',
                     translations: {
                         ru: 'Начало работы',
                     },
-					autogenerate: { directory: 'introduction' },
-				},
+                    items: [{ autogenerate: { directory: 'introduction' } }],
+                },
                 {
-					label: 'Usage',
+                    label: 'Usage',
                     translations: {
                         ru: 'Использование',
                     },
-					autogenerate: { directory: 'usage' },
-				},
-			],
-		}),
-	],
+                    items: [{ autogenerate: { directory: 'usage' } }],
+                },
+            ],
+        }),
+    ],
 });

@@ -26,7 +26,9 @@ Lightbox представляет из себя интерактивный ко�
 ```
 :::
 
-Фронт компонента основан на зависимости [glightbox](https://github.com/biati-digital/glightbox).
+Lightbox использует нативный `<dialog>` и Stimulus из Orchid. Каждая галерея показывает только свои изображения. Без JavaScript ссылки открывают изображения напрямую.
+
+При переходе на 3.0 заново опубликуйте стили и скрипты командой `php artisan vendor:publish --provider="Czernika\OrchidImages\OrchidImagesServiceProvider" --force`. Пути к файлам остались прежними.
 
 ## Использование
 
@@ -48,6 +50,16 @@ Lightbox::make('post.gallery'),
 
 Смотрите [columns для Gallery](/orchid-image-components/usage/gallery#columns).
 
+### Masonry
+
+Для снимков разных пропорций в Lightbox можно включить [раскладку Masonry](/orchid-image-components/ru/usage/gallery#masonry).
+
+```php
+Lightbox::make('post.gallery')
+    ->asMasonry()
+    ->autoFit(360),
+```
+
 ### Соотношение сторон
 
 Смотрите [aspect ratio для Gallery](/orchid-image-components/usage/gallery#aspect-ratio).
@@ -64,14 +76,19 @@ Lightbox::make('post.gallery'),
 
 Смотрите [element для Gallery](/orchid-image-components/usage/gallery#elements).
 
-### Опции Glightbox
+### Навигация и масштабирование
 
-Пакет представляет 2 опции, которые относятся к зависимости glightbox - `zoomable()`, чтобы включить/отключить зум для крупных изображений, и `draggable`, чтобы позволить их тянуть. Оба метода принимают `boolean` как значение, и по-умолчанию оба стоят на `false`.
+Переключайте изображения кнопками или стрелками на клавиатуре. Чтобы закрыть просмотр, нажмите Escape, кнопку закрытия или кликните по фону.
+
+Обе опции включены по умолчанию.
+
+- `zoomable()` позволяет менять масштаб кликом по изображению, кнопкой с лупой, колесом мыши, клавишами + и − или жестом двумя пальцами.
+- `draggable()` позволяет листать изображения свайпом и перемещать увеличенную картинку. Если отключить эту опцию, кнопки и клавиатура продолжат работать.
 
 ```php
 Lightbox::make('post.gallery')
     ->zoomable()
-    ->draggable(false), // отключить drag
+    ->draggable(false), // отключить свайпы и перетаскивание
 ```
 
 ### Максимальная ширина галереи

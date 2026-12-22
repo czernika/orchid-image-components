@@ -1,0 +1,14 @@
+services:
+  php:
+    image: orchid-image-components-test-php:8.5
+    pull_policy: never
+    build: ./docker/test
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      APP_ENV: testing
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+    volumes:
+      - .:/app
+    command: composer test

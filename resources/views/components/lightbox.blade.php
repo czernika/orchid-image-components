@@ -1,14 +1,8 @@
 @component($typeForm, get_defined_vars())
-<div data-controller="lightbox">
-    <ul
-        class="list-unstyled oi-gallery oi-lightbox"
-        style="grid-template-columns: {{ $templateColumns }}; max-width: {{ $width }};"
-    >
-        @forelse ($elements as $item)
-            @include('orchid-images::partials.gallery.lightbox-image')
-        @empty
-            @include('orchid-images::partials.gallery.empty')
-        @endforelse
-    </ul>
-</div>
+    <div data-controller="lightbox" {{ $dataAttributes }}>
+        @include('orchid-images::partials.gallery.list', ['lightbox' => true])
+        @if (count($elements))
+            @include('orchid-images::partials.lightbox-dialog')
+        @endif
+    </div>
 @endcomponent

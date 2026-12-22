@@ -8,51 +8,33 @@ on:
       - "**/*.php"
       - "composer.*"
       - "phpunit.xml"
+      - "testbench.yaml"
       - ".github/workflows/tests.yml"
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   php-tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     if: ${{ github.actor != 'dependabot[bot]' }}
     strategy:
       fail-fast: true
       matrix:
-        php: [8.1, 8.2, 8.3, 8.4, 8.5]
-        laravel: [10.*, 11.*, 12.*, 13.*]
         include:
-          - laravel: 13.*
-            testbench: 11.*
-            pest: 4.*
-          - laravel: 12.*
-            testbench: 10.*
-            pest: 3.*
-          - laravel: 11.*
-            testbench: 9.*
-            pest: 2.*
-          - laravel: 10.*
-            testbench: 8.*
-            pest: 2.*
-        exclude:
-          - laravel: 13.*
-            php: 8.1
-          - laravel: 13.*
-            php: 8.2
-          - laravel: 12.*
-            php: 8.1
-          - laravel: 11.*
-            php: 8.1
-          - laravel: 11.*
-            php: 8.5
-          - laravel: 10.*
-            php: 8.1
-          - laravel: 10.*
-            php: 8.5
+          - { php: '8.2', laravel: 12, testbench: 10, pest: 3 }
+          - { php: '8.3', laravel: 12, testbench: 10, pest: 4 }
+          - { php: '8.4', laravel: 12, testbench: 10, pest: 4 }
+          - { php: '8.5', laravel: 12, testbench: 10, pest: 4 }
+          - { php: '8.3', laravel: 13, testbench: 11, pest: 4 }
+          - { php: '8.4', laravel: 13, testbench: 11, pest: 5 }
+          - { php: '8.5', laravel: 13, testbench: 11, pest: 5 }
 
-    name: PHP ${{ matrix.php }} | Laravel - ${{ matrix.laravel }}
+    name: PHP ${{ matrix.php }} | Laravel ${{ matrix.laravel }} | Pest ${{ matrix.pest }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Prepare PHP test environment
         uses: shivammathur/setup-php@v2
@@ -65,17 +47,26 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
       - name: Cache composer dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-php-${{ matrix.php }}-laravel-${{ matrix.laravel }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-composer-
 
-      - name: Install dependencies
+      - name: Install locked dependencies
+        if: matrix.php == '8.2'
         run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "pestphp/pest:${{ matrix.pest }}" --dev --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --with-all-dependencies
+          composer validate --no-check-publish
+          composer install --prefer-dist --no-interaction
+
+      - name: Resolve matrix dependencies
+        if: matrix.php != '8.2'
+        run: |
+          composer update --prefer-dist --no-interaction \
+            --with "laravel/framework:${{ matrix.laravel }}.*" \
+            --with "orchestra/testbench:${{ matrix.testbench }}.*" \
+            --with "pestphp/pest:${{ matrix.pest }}.*"
 
       - name: Running tests
         run: composer test

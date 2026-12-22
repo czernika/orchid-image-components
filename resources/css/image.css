@@ -18,10 +18,24 @@
  * Same name conventions as for Bootstrap
  */
 
-@each $fit, $value in (cover, contain, fill, scale, none), (cover, contain, fill, scale-down, none) {
-    .object-fit-$(fit) {
-        object-fit: $value;
-    }
+.object-fit-cover {
+    object-fit: cover;
+}
+
+.object-fit-contain {
+    object-fit: contain;
+}
+
+.object-fit-fill {
+    object-fit: fill;
+}
+
+.object-fit-scale {
+    object-fit: scale-down;
+}
+
+.object-fit-none {
+    object-fit: none;
 }
 
 .oi-gallery {
@@ -32,8 +46,18 @@
         aspect-ratio: var(--oi-gallery-aspect-ratio, auto);
     }
 
+    &--masonry {
+        display: block;
+
+        & > li {
+            break-inside: avoid;
+            margin-bottom: var(--oi-gallery-gap, 1rem);
+        }
+    }
+
     &__empty {
         grid-column: 1 / -1;
+        column-span: all;
     }
 }
 

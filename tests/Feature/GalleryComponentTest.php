@@ -52,6 +52,13 @@ describe('elements', function () {
         expect($rendered)->toContain('src="https://some.url"');
     });
 
+    it('renders links when the first array element was filtered out', function () {
+        $rendered = $this->renderComponent(Gallery::make('gallery')
+                        ->elements(array_filter([null, '/photo.jpg'])));
+
+        expect($rendered)->toContain('src="/photo.jpg"');
+    });
+
     it('renders grid if data was passed as array of attachments', function () {
         $attachment = Dashboard::model(Attachment::class)::factory()->create();
         $rendered = $this->renderComponent(Gallery::make('gallery')
@@ -128,6 +135,27 @@ describe('empty', function () {
 })->group('gallery.empty');
 
 describe('layout', function () {
+    it('stacks images in the requested number of masonry columns', function () {
+        $rendered = $this->renderComponent(Gallery::make('gallery')
+                        ->elements(['/portrait.jpg', '/landscape.jpg'])
+                        ->asMasonry()
+                        ->columns(2)
+                        ->width(800));
+
+        expect($rendered)->toContain('oi-gallery--masonry', 'style="columns: 2; max-width: 800px;"')
+            ->not->toContain('grid-template-columns');
+    });
+
+    it('can switch back to the default grid', function () {
+        $rendered = $this->renderComponent(Gallery::make('gallery')
+                        ->elements(['/image.jpg'])
+                        ->asMasonry()
+                        ->asMasonry(false));
+
+        expect($rendered)->toContain('grid-template-columns: repeat(6, 1fr)')
+            ->not->toContain('oi-gallery--masonry');
+    });
+
     it('shows 6 columns by default', function () {
         $attachment = Dashboard::model(Attachment::class)::factory()->create();
         $post = Post::create();

@@ -1,1 +1,1 @@
-class e extends window.Controller{connect(){this.carousel=new window.Bootstrap.Carousel(this.element.querySelector(".oi-carousel"),{})}}application.register("carousel",e);
+(()=>{var e=class extends window.Controller{connect(){this.carousel=window.Bootstrap.Carousel.getOrCreateInstance(this.element.querySelector(`.oi-carousel`),{})}disconnect(){this.carousel.pause(),this.carousel.dispose()}};application.register(`carousel`,e)})();

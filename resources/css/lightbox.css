@@ -1,6 +1,148 @@
-@import 'glightbox/dist/css/glightbox.css';
-
 .oi-lightbox {
     padding: 0;
     margin: 0;
+}
+
+html:has(.oi-viewer[open]) {
+    overflow: hidden;
+}
+
+.oi-viewer {
+    --oi-viewer-gap: clamp(.5rem, 2vw, 1.5rem);
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow: clip;
+    background: transparent;
+    color: white;
+    touch-action: none;
+    user-select: none;
+
+    &::backdrop {
+        background: rgb(8 11 17 / 94%);
+    }
+
+    &:not([open]) {
+        display: none;
+    }
+
+    &[open] {
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        place-items: center;
+    }
+
+    &__image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    &__toolbar,
+    &__previous,
+    &__next,
+    &__caption {
+        position: absolute;
+    }
+
+    &__toolbar {
+        top: max(var(--oi-viewer-gap), env(safe-area-inset-top));
+        right: max(var(--oi-viewer-gap), env(safe-area-inset-right));
+        display: flex;
+        gap: .5rem;
+    }
+
+    &__previous,
+    &__next {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    &__previous {
+        left: max(var(--oi-viewer-gap), env(safe-area-inset-left));
+    }
+
+    &__next {
+        right: max(var(--oi-viewer-gap), env(safe-area-inset-right));
+    }
+
+    button {
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .625rem;
+        color: inherit;
+        background: rgb(0 0 0 / 55%);
+        border: 1px solid rgb(255 255 255 / 20%);
+        border-radius: 50%;
+        cursor: pointer;
+
+        &:hover {
+            background: rgb(0 0 0 / 85%);
+        }
+
+        &:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    [aria-pressed="true"] .oi-viewer__plus {
+        display: none;
+    }
+
+    &__caption {
+        bottom: max(var(--oi-viewer-gap), env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        max-width: 90%;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+
+        span {
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            background: rgb(0 0 0 / 65%);
+            padding: .375rem .875rem;
+            border-radius: 1rem;
+
+            &:empty {
+                display: none;
+            }
+
+            &:first-child {
+                flex-shrink: 0;
+            }
+        }
+    }
+}
+
+.oi-viewer:has([aria-pressed="false"]:not([hidden])) .oi-viewer__image {
+    cursor: zoom-in;
+}
+
+.oi-viewer:has([aria-pressed="true"]) .oi-viewer__image {
+    cursor: zoom-out;
+}
+
+[data-controller="lightbox"]:not([data-draggable="false"]) .oi-viewer:has([aria-pressed="true"]) .oi-viewer__image:active {
+    cursor: grabbing;
 }
