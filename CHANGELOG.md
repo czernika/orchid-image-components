@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.0.0 - 2026-12-22
+
+**Full Changelog**: https://github.com/czernika/orchid-image-components/compare/v2.3.0...v3.0.0
+
 ## v2.3.0 - 2026-05-22
 
 - Added Laravel 13 support
